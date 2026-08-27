@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart CV Builder — Build a professional CV in minutes</title>
+<meta name="description" content="Create a professional, ATS-friendly CV or resume in minutes. Free, private, and runs entirely in your browser.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<!-- ============================== LANDING PAGE ============================== -->
+<div id="landing" class="landing">
+  <header class="landing-nav">
+    <div class="landing-nav__brand">
+      <span class="brand-mark" aria-hidden="true">CV</span>
+      <span>Smart CV Builder</span>
+    </div>
+    <nav class="landing-nav__links">
+      <a href="#features">Features</a>
+      <a href="#templates">Templates</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <button class="btn btn--primary" id="navCreateBtn">Create my CV</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero__copy">
+      <span class="eyebrow">Free · Private · No sign-up</span>
+      <h1>Build a professional CV<br>in minutes.</h1>
+      <p>Create a beautiful, modern and ATS-friendly resume without complicated design software. Everything happens in your browser — nothing is ever uploaded.</p>
+      <div class="hero__actions">
+        <button class="btn btn--primary btn--lg" id="heroCreateBtn">Create my CV</button>
+        <button class="btn btn--ghost btn--lg" id="heroTemplatesBtn">View templates</button>
+      </div>
+    </div>
+    <div class="hero__preview" aria-hidden="true">
+      <div class="hero-card hero-card--back"></div>
+      <div class="hero-card hero-card--front">
+        <div class="hero-card__bar"></div>
+        <div class="hero-card__line hero-card__line--w60"></div>
+        <div class="hero-card__line hero-card__line--w40"></div>
+        <div class="hero-card__block"></div>
+        <div class="hero-card__line hero-card__line--w80"></div>
+        <div class="hero-card__line hero-card__line--w70"></div>
+        <div class="hero-card__line hero-card__line--w50"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <h2 class="section__title">How it works</h2>
+    <div class="how-grid">
+      <div class="how-step"><span class="how-step__num">01</span><h3>Enter your information</h3><p>Fill in your details step by step — personal info, experience, education, skills and more.</p></div>
+      <div class="how-step"><span class="how-step__num">02</span><h3>Choose your template</h3><p>Pick from several distinct, professionally designed layouts.</p></div>
+      <div class="how-step"><span class="how-step__num">03</span><h3>Customize your CV</h3><p>Adjust colors, fonts and section order until it feels like yours.</p></div>
+      <div class="how-step"><span class="how-step__num">04</span><h3>Download your CV</h3><p>Export a polished, print-ready PDF in one click.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <h2 class="section__title">Everything you need</h2>
+    <div class="feature-grid">
+      <div class="feature-card"><h3>Live preview</h3><p>Every change updates your CV instantly — no refresh, no guessing.</p></div>
+      <div class="feature-card"><h3>ATS-friendly mode</h3><p>Switch to a clean, parser-friendly layout when you need it.</p></div>
+      <div class="feature-card"><h3>Your data stays local</h3><p>Nothing is sent to a server. Your CV is saved only in your browser.</p></div>
+      <div class="feature-card"><h3>Import &amp; export</h3><p>Back up your CV as a JSON file and restore it any time.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="templates">
+    <h2 class="section__title">Templates</h2>
+    <div class="tpl-grid" id="landingTemplateGrid"></div>
+  </section>
+
+  <footer class="landing-footer">
+    <p>Smart CV Builder — your CV data stays on your device.</p>
+  </footer>
+</div>
+
+<!-- ============================== BUILDER APP ============================== -->
+<div id="app" class="app hidden">
+  <header class="app-header">
+    <div class="app-header__brand">
+      <button class="icon-btn" id="backToLandingBtn" title="Back to home" aria-label="Back to home">←</button>
+      <span class="brand-mark" aria-hidden="true">CV</span>
+      <span class="app-header__title">Smart CV Builder</span>
+    </div>
+    <div class="app-header__progress">
+      <div class="progress-bar"><div class="progress-bar__fill" id="progressFill"></div></div>
+      <span class="progress-bar__label" id="progressLabel">0% complete</span>
+    </div>
+    <div class="app-header__actions">
+      <button class="btn btn--icon" id="darkModeToggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌙</button>
+      <button class="btn btn--ghost" id="saveBtn">Save</button>
+      <button class="btn btn--ghost" id="printBtn">Print</button>
+      <button class="btn btn--primary" id="downloadBtn">Download PDF</button>
+    </div>
+  </header>
+
+  <div class="app-tabs" role="tablist">
+    <button class="app-tab is-active" data-tab="content" role="tab">Content</button>
+    <button class="app-tab" data-tab="templates" role="tab">Templates</button>
+    <button class="app-tab" data-tab="design" role="tab">Design</button>
+    <button class="app-tab" data-tab="sections" role="tab">Sections</button>
+    <button class="app-tab" data-tab="data" role="tab">Data</button>
+  </div>
+
+  <main class="app-body">
+    <!-- LEFT: editor -->
+    <section class="editor" aria-label="CV information editor">
+
+      <!-- CONTENT TAB -->
+      <div class="tab-panel is-active" data-panel="content">
+        <div class="stepper" id="stepper"></div>
+        <div class="step-form" id="stepForm"></div>
+        <div class="step-nav">
+          <button class="btn btn--ghost" id="prevStepBtn">← Previous</button>
+          <span class="step-nav__label" id="stepLabel"></span>
+          <button class="btn btn--primary" id="nextStepBtn">Next →</button>
+        </div>
+      </div>
+
+      <!-- TEMPLATES TAB -->
+      <div class="tab-panel" data-panel="templates">
+        <h2 class="panel-title">Choose a template</h2>
+        <p class="panel-hint">Each template is a genuinely different layout, not just a recolor.</p>
+        <div class="tpl-grid" id="builderTemplateGrid"></div>
+      </div>
+
+      <!-- DESIGN TAB -->
+      <div class="tab-panel" data-panel="design">
+        <h2 class="panel-title">Appearance</h2>
+        <div class="field-group">
+          <label>Color theme</label>
+          <div class="swatch-row" id="colorPresets"></div>
+          <div class="color-pickers">
+            <label class="color-picker">Primary <input type="color" id="primaryColorInput"></label>
+            <label class="color-picker">Secondary <input type="color" id="secondaryColorInput"></label>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="fontSelect">Font</label>
+          <select id="fontSelect">
+            <option value="'Inter', sans-serif">Inter</option>
+            <option value="'Arial', sans-serif">Arial</option>
+            <option value="'Helvetica', sans-serif">Helvetica</option>
+            <option value="'Georgia', serif">Georgia</option>
+            <option value="'Times New Roman', serif">Times New Roman</option>
+            <option value="'Manrope', sans-serif">Manrope (Poppins-style)</option>
+            <option value="'Roboto', sans-serif">Roboto</option>
+            <option value="'Source Serif 4', serif">Source Serif (Open Sans alt)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="fontSizeSelect">Font size</label>
+          <select id="fontSizeSelect">
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="large">Large</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="spacingSelect">Spacing</label>
+          <select id="spacingSelect">
+            <option value="compact">Compact</option>
+            <option value="normal">Normal</option>
+            <option value="relaxed">Relaxed</option>
+          </select>
+        </div>
+        <h2 class="panel-title">CV options</h2>
+        <div class="toggle-list">
+          <label class="toggle"><input type="checkbox" id="showPhotoToggle"><span>Show photo</span></label>
+          <label class="toggle"><input type="checkbox" id="showIconsToggle"><span>Show icons</span></label>
+          <label class="toggle"><input type="checkbox" id="showSkillBarsToggle"><span>Show skill bars</span></label>
+          <label class="toggle"><input type="checkbox" id="showReferencesToggle"><span>Include references</span></label>
+          <label class="toggle"><input type="checkbox" id="atsModeToggle"><span>ATS-friendly mode</span></label>
+        </div>
+      </div>
+
+      <!-- SECTIONS TAB -->
+      <div class="tab-panel" data-panel="sections">
+        <h2 class="panel-title">Section order &amp; visibility</h2>
+        <p class="panel-hint">Drag to reorder. Toggle the eye to show or hide a section on your CV.</p>
+        <ul class="section-manager" id="sectionManager"></ul>
+      </div>
+
+      <!-- DATA TAB -->
+      <div class="tab-panel" data-panel="data">
+        <h2 class="panel-title">Your data</h2>
+        <p class="panel-hint">Your CV data stays on your device — nothing is sent to a server.</p>
+        <div class="data-actions">
+          <button class="btn btn--ghost" id="loadSampleBtn">Load sample CV</button>
+          <button class="btn btn--ghost" id="exportBtn">Export as JSON</button>
+          <label class="btn btn--ghost file-btn">Import JSON<input type="file" id="importInput" accept="application/json"></label>
+          <button class="btn btn--danger" id="clearAllBtn">Clear all data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: live preview -->
+    <section class="preview-pane" aria-label="Live CV preview">
+      <div class="preview-toolbar">
+        <div class="zoom-controls">
+          <button class="icon-btn" id="zoomOutBtn" aria-label="Zoom out">−</button>
+          <span id="zoomLabel">100%</span>
+          <button class="icon-btn" id="zoomInBtn" aria-label="Zoom in">+</button>
+          <button class="btn btn--ghost btn--sm" id="zoomFitBtn">Fit</button>
+        </div>
+        <span class="preview-toolbar__hint">Live preview — updates as you type</span>
+      </div>
+      <div class="preview-viewport" id="previewViewport">
+        <div class="cv-page" id="cvPreview"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="photoModalRoot"></div>
+
+<!-- PDF / image libraries (CDN) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="js/utils.js"></script>
+<script src="js/cv-data.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

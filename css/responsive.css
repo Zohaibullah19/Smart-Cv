@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Smart CV Builder — responsive.css
+   ========================================================================== */
+
+/* ---------------------------- Tablet (<=1080px) --------------------------- */
+@media (max-width: 1080px){
+  .hero{ grid-template-columns: 1fr; text-align:center; }
+  .hero p{ margin-left:auto; margin-right:auto; }
+  .hero__actions{ justify-content:center; }
+  .hero__preview{ height: 340px; margin: 0 auto; max-width: 380px; }
+  .how-grid, .feature-grid{ grid-template-columns: repeat(2,1fr); }
+
+  .app-body{ grid-template-columns: 400px 1fr; }
+  .form-grid, .item-card__body{ grid-template-columns: 1fr; }
+}
+
+/* ---------------------------- Mobile (<=760px) ----------------------------- */
+@media (max-width: 760px){
+  .landing-nav{ padding: 16px 5vw; }
+  .landing-nav__links{ display:none; }
+  .hero{ padding: 8vw 6vw 10vw; }
+  .hero h1{ font-size: 34px; }
+  .section{ padding: 10vw 6vw; }
+  .section__title{ font-size:24px; }
+  .how-grid, .feature-grid{ grid-template-columns: 1fr; }
+
+  .app-header{ flex-wrap:wrap; row-gap:10px; padding: 10px 14px; }
+  .app-header__progress{ order:3; max-width:none; width:100%; }
+  .app-header__actions{ gap:6px; }
+  .app-header__actions .btn{ padding: 8px 12px; font-size:13px; }
+  .app-header__title{ display:none; }
+
+  .app-tabs{ padding: 8px 14px; }
+
+  .app-body{ grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  .editor{ border-right:none; border-bottom: 1px solid var(--line); max-height: 60vh; }
+  .preview-pane{ min-height: 70vh; }
+  .preview-viewport{ padding: 20px 12px; }
+
+  .item-card{ grid-template-columns: 1fr; }
+  .item-card__controls{ flex-direction:row; justify-content:flex-end; }
+
+  .tpl-grid{ grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); }
+  .tpl-card__thumb{ height:160px; }
+
+  .cv--modern{ grid-template-columns: 1fr; }
+  .cv-creative-body{ grid-template-columns: 1fr; }
+  .sidebar--creative{ border-left:none; }
+}
+
+/* Print — used both by the browser Print button and as a safety net */
+@media print{
+  .app-header, .app-tabs, .editor, .preview-toolbar{ display:none !important; }
+  .preview-viewport{ padding:0 !important; }
+  .cv-page{ box-shadow:none !important; margin:0 !important; }
+}
